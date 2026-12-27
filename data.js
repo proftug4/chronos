@@ -1,10 +1,12 @@
 // Older boundary in Ma, then bilingual name. Younger boundaries follow the next row.
-export const ranks=['Éon|Eon','Era|Era','Período|Period','Época|Epoch']
-const parse=s=>s.split('\n').map(row=>[+row.split(' ')[0],row.slice(row.indexOf(' ')+1)])
-export const scale=[parse(`4540 Hadeano|Hadean
+export const ranks = ['Éon|Eon', 'Era|Era', 'Período|Period', 'Época|Epoch']
+const parse = (s) => s.split('\n').map((row) => [+row.split(' ')[0], row.slice(row.indexOf(' ') + 1)])
+export const scale = [
+  parse(`4540 Hadeano|Hadean
 4031 Arcaico|Archean
 2500 Proterozóico|Proterozoic
-538.8 Fanerozóico|Phanerozoic`),parse(`4031 Eoarcaico|Eoarchean
+538.8 Fanerozóico|Phanerozoic`),
+  parse(`4031 Eoarcaico|Eoarchean
 3600 Paleoarcaico|Paleoarchean
 3200 Mesoarcaico|Mesoarchean
 2800 Neoarcaico|Neoarchean
@@ -13,7 +15,8 @@ export const scale=[parse(`4540 Hadeano|Hadean
 1000 Neoproterozóico|Neoproterozoic
 538.8 Paleozóico|Paleozoic
 251.902 Mesozóico|Mesozoic
-66 Cenozóico|Cenozoic`),parse(`2500 Sidérico|Siderian
+66 Cenozóico|Cenozoic`),
+  parse(`2500 Sidérico|Siderian
 2300 Riácico|Rhyacian
 2050 Orosírico|Orosirian
 1800 Estatérico|Statherian
@@ -34,7 +37,8 @@ export const scale=[parse(`4540 Hadeano|Hadean
 143.1 Cretácico|Cretaceous
 66 Paleogénico|Paleogene
 23.04 Neogénico|Neogene
-2.58 Quaternário|Quaternary`),parse(`538.8 Terreneuviano|Terreneuvian
+2.58 Quaternário|Quaternary`),
+  parse(`538.8 Terreneuviano|Terreneuvian
 521 Época 2|Epoch 2
 506.5 Miaolingiano|Miaolingian
 497 Furongiano|Furongian
@@ -71,15 +75,23 @@ export const scale=[parse(`4540 Hadeano|Hadean
 23.04 Miocénico|Miocene
 5.333 Pliocénico|Pliocene
 2.58 Plistocénico|Pleistocene
-0.0117 Holocénico|Holocene`)]
-export function units(t){
- return scale.map(rows=>{
- const i=rows.findLastIndex(([age])=>t<=age)
- return i<0?null:{start:rows[i][0],end:rows[i+1]?.[0]||0,name:rows[i][1]}
- })
+0.0117 Holocénico|Holocene`),
+]
+export function units(t) {
+  return scale.map((rows) => {
+    const i = rows.findLastIndex(([age]) => t <= age)
+    return i < 0 ? null : { start: rows[i][0], end: rows[i + 1]?.[0] || 0, name: rows[i][1] }
+  })
 }
-export const themes=['Tectónica|Tectonics','Vida|Life','Clima|Climate','Extinções|Extinctions','Humanidade|Humankind']
-export const events=`4540;0;Nasce a Terra|Earth forms;Poeira e rocha em órbita do Sol agregam-se. Os impactos libertam calor e os metais densos afundam-se em direcção ao núcleo.|Orbiting dust and rock accrete. Impacts release heat and dense metals sink towards the core.
+export const themes = [
+  'Tectónica|Tectonics',
+  'Vida|Life',
+  'Clima|Climate',
+  'Extinções|Extinctions',
+  'Humanidade|Humankind',
+]
+export const events =
+  `4540;0;Nasce a Terra|Earth forms;Poeira e rocha em órbita do Sol agregam-se. Os impactos libertam calor e os metais densos afundam-se em direcção ao núcleo.|Orbiting dust and rock accrete. Impacts release heat and dense metals sink towards the core.
 4400;0;Vestígios de água|Traces of water;Zircões antigos sugerem que já havia interacção entre água líquida e crosta. A extensão dos oceanos permanece incerta.|Ancient zircons suggest liquid water interacted with crust. The extent of oceans remains uncertain.
 3500;1;Vida microbiana|Microbial life;Estruturas laminadas semelhantes a estromatólitos sugerem comunidades microbianas em águas pouco profundas. A origem da vida pode ser anterior.|Layered structures resembling stromatolites suggest shallow-water microbial communities. Life may be older.
 2700;1;Luz como energia|Energy from light;Micróbios usam a luz para obter energia. A data em que a fotossíntese começou a libertar oxigénio é controversa.|Microbes harvest energy from light. The date when photosynthesis began releasing oxygen is debated.
@@ -114,4 +126,9 @@ export const events=`4540;0;Nasce a Terra|Earth forms;Poeira e rocha em órbita 
 0.021;2;Máximo glacial|Glacial maximum;Vastas massas de gelo cobrem parte da América do Norte e da Europa. O nível médio do mar está cerca de 120 m abaixo do actual.|Vast ice sheets cover parts of North America and Europe. Mean sea level is about 120 m below present.
 0.0117;2;Um clima mais quente|A warmer climate;Começa o actual intervalo interglaciar. O degelo transforma as costas e o nível do mar sobe durante milhares de anos.|The current interglacial begins. Melting ice reshapes coastlines and sea level rises for thousands of years.
 0.01;4;Cultivar a terra|Farming the land;Comunidades em várias regiões domesticam plantas e animais em processos independentes, transformando paisagens.|Communities in several regions independently domesticate plants and animals, transforming landscapes.
-0;2;Terra actual|Earth today;Vivemos num intervalo quente entre glaciações. A actividade humana está a alterar o clima e a biodiversidade à escala planetária.|We live in a warm interval between glaciations. Human activity is changing climate and biodiversity on a planetary scale.`.split('\n').map(s=>{const [age,k,title,body]=s.split(';');return {age:+age,k:+k,title,body}})
+0;2;Terra actual|Earth today;Vivemos num intervalo quente entre glaciações. A actividade humana está a alterar o clima e a biodiversidade à escala planetária.|We live in a warm interval between glaciations. Human activity is changing climate and biodiversity on a planetary scale.`
+    .split('\n')
+    .map((s) => {
+      const [age, k, title, body] = s.split(';')
+      return { age: +age, k: +k, title, body }
+    })

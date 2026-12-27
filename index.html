@@ -1,38 +1,65 @@
 <!doctype html>
 <html lang="pt-PT">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#060d17">
-<title>Chronos — 4.54 billion years at your fingertips</title>
-<link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./style.css">
-<body>
-<canvas id="stars"></canvas>
-<header>
-<div class="brand"><img src="mark.svg" alt="">Chronos</div>
-<nav><button id="free"></button><button id="tour"></button><button id="compare"></button><button id="discover"></button></nav>
-<div class="tools"><button id="lang"></button><button id="info"></button></div>
-</header>
-<main>
-<article><div id="eyebrow"></div><h1></h1><div id="duration"></div><p id="summary"></p>
-<button id="more"></button></article>
-<section id="scene">
-<div class="view"><canvas tabindex="0" id="earth"></canvas><button id="caption"></button></div>
-<div class="view" id="second"><canvas tabindex="0" id="past"></canvas><button id="caption2"></button></div>
-</section>
-<aside><button id="plus"></button><button id="minus"></button><button id="reset"></button><button id="flat"></button><button id="graph"></button></aside>
-</main>
-<footer>
-<div class="bar">
-<div class="playback"><button id="prev"></button><button id="play"></button><button id="next"></button><button id="speed">1×</button></div>
-<button id="now"></button>
-<div class="ranges"><button id="range"></button><button id="out"></button><button id="in"></button></div>
-</div>
-<div id="rail">
-<div id="ticks"></div><div id="bands"></div><div id="needle"></div>
-<input id="time" type="range" min="0" max="100000" step="1">
-</div>
-</footer>
-<dialog><div id="head"><h2></h2><button id="close"></button></div><div id="panel"></div></dialog>
-<script type="module" src="./app.js"></script>
-</body></html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#060d17" />
+  <title>Chronos — 4.54 billion years at your fingertips</title>
+  <link rel="icon" href="./mark.svg" />
+  <link rel="stylesheet" href="./style.css" />
+  <body>
+    <canvas id="stars"></canvas>
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" />Chronos</div>
+      <nav>
+        <button id="free"></button><button id="tour"></button><button id="compare"></button
+        ><button id="discover"></button>
+      </nav>
+      <div class="tools"><button id="lang"></button><button id="info"></button></div>
+    </header>
+    <main>
+      <article>
+        <div id="eyebrow"></div>
+        <h1></h1>
+        <div id="duration"></div>
+        <p id="summary"></p>
+        <button id="more"></button>
+      </article>
+      <section id="scene">
+        <div class="view"><canvas tabindex="0" id="earth"></canvas><button id="caption"></button></div>
+        <div class="view" id="second">
+          <canvas tabindex="0" id="past"></canvas><button id="caption2"></button>
+        </div>
+      </section>
+      <aside>
+        <button id="plus"></button><button id="minus"></button><button id="reset"></button
+        ><button id="flat"></button><button id="graph"></button>
+      </aside>
+    </main>
+    <footer>
+      <div class="bar">
+        <div class="playback">
+          <button id="prev"></button><button id="play"></button><button id="next"></button
+          ><button id="speed">1×</button>
+        </div>
+        <button id="now"></button>
+        <div class="ranges">
+          <button id="range"></button><button id="out"></button><button id="in"></button>
+        </div>
+      </div>
+      <div id="rail">
+        <div id="ticks"></div>
+        <div id="bands"></div>
+        <div id="needle"></div>
+        <input id="time" type="range" min="0" max="100000" step="1" />
+      </div>
+    </footer>
+    <dialog>
+      <div id="head">
+        <h2></h2>
+        <button id="close"></button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
