@@ -1,4 +1,4 @@
-const version = 'chronos-3'
+const version = 'chronos-4'
 self.addEventListener('install', (e) =>
   e.waitUntil(
     (async () => {

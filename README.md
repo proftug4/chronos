@@ -8,6 +8,8 @@ Sem compilação. Execute `python -m http.server 8042 --bind 127.0.0.1` e abra h
 
 * `node scripts/check.mjs` com Node 24 verifica os limites, fichas, mapas, ficheiros e séries.
 * `python scripts/test.py` com Playwright e /usr/bin/chromium testa a interface com o servidor local activo. Aceita como argumento um URL terminado em barra.
+* `python scripts/test_indicators.py` verifica o acesso aos cinco indicadores pela ficha e pelo botão global, em PT/EN, com rato, teclado, toque e sem rede (servidor local activo; aceita o mesmo argumento URL).
+* `python scripts/test_indicator_update.py /caminho/para/versao-anterior` simula a actualização do cache `chronos-3` para `chronos-4` e uma reversão local usando `chronos-5`; usa um servidor próprio. Ambos os testes aceitam `CHROMIUM_PATH` para seleccionar o executável Chromium.
 * Publicação estática pela raiz do ramo publicado no GitHub Pages. Após mudar recursos, execute `python scripts/assets.py` e altere a versão em sw.js.
 
 ## Dados e método
