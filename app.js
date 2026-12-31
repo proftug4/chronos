@@ -518,7 +518,7 @@ function details() {
       mapName(t) +
       '</p>',
   )
-  action('Indicadores planetários|Planetary indicators', graph)
+  action('Indicadores planetários|Planetary indicators', () => graph())
   action('Ampliar intervalo|Zoom into interval', () => {
     guide = false
     limits = [level.start, level.end]
@@ -611,7 +611,8 @@ function methods() {
 click('info', methods)
 const climate = fetch('./climate.json').then((r) => r.json())
 const paleo = fetch('./phanda.json').then((r) => r.json())
-async function graph(index = t > 0.000144 ? 4 : 1) {
+async function graph(index) {
+  if (!Number.isInteger(index) || index < 1 || index > 5) index = t > 0.000144 ? 4 : 1
   pause()
   const deep = index >= 4,
     field = index === 4 ? 4 : 7
